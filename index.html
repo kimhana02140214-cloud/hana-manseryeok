@@ -21,109 +21,146 @@
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    padding: 24px 16px 48px;
+    padding: 20px 14px 48px;
   }
-  .wrap { width: 100%; max-width: 420px; }
+  .wrap { width: 100%; max-width: 440px; }
   .brand {
     display: flex; justify-content: space-between; align-items: center;
     font-size: 13px; color: var(--muted);
-    padding-bottom: 14px;
+    padding-bottom: 12px;
     border-bottom: 1px solid rgba(232, 198, 128, 0.2);
-    margin-bottom: 24px;
+    margin-bottom: 18px;
   }
   .brand span.handle { color: var(--gold); font-weight: 600; }
-  h1 { font-size: 25px; line-height: 1.35; font-weight: 700; margin-bottom: 10px; }
+  h1 { font-size: 23px; line-height: 1.35; font-weight: 700; margin-bottom: 8px; }
   h1 em { font-style: normal; color: var(--gold); }
-  .lead { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 22px; }
+  .lead { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 18px; }
   .box {
     background: var(--card);
     border: 1px solid var(--card-border);
     border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 18px;
+    padding: 16px;
+    margin-bottom: 16px;
   }
-  label { display: block; font-size: 13px; color: var(--gold); margin-bottom: 8px; font-weight: 600; }
-  .row { display: flex; gap: 8px; margin-bottom: 14px; }
+  label { display: block; font-size: 12.5px; color: var(--gold); margin-bottom: 6px; font-weight: 600; }
+  .row { display: flex; gap: 8px; margin-bottom: 12px; }
   input, select {
-    width: 100%; padding: 12px 14px; border-radius: 10px;
+    width: 100%; padding: 11px 12px; border-radius: 10px;
     border: 1px solid rgba(255,255,255,0.14);
-    background: #0d1321; color: var(--text); font-size: 15px;
+    background: #0d1321; color: var(--text); font-size: 14.5px;
     outline: none;
   }
   input:focus, select:focus { border-color: var(--gold); }
   .btn {
-    width: 100%; padding: 15px; border: none; border-radius: 12px;
-    background: var(--gold); color: #111827; font-size: 16px; font-weight: 700;
+    width: 100%; padding: 14px; border: none; border-radius: 12px;
+    background: var(--gold); color: #111827; font-size: 15.5px; font-weight: 700;
     cursor: pointer; transition: opacity 0.15s;
   }
   .btn:active { opacity: 0.85; }
   .result { display: none; }
-  .pillars {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-    margin: 14px 0 16px; text-align: center;
-  }
-  .pillar {
-    background: #0d1321; border: 1px solid rgba(232,198,128,0.18);
-    border-radius: 12px; padding: 10px 4px;
-    display: flex; flex-direction: column; align-items: center;
-  }
-  .pillar .p-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
-  .pillar .p-ten { font-size: 11px; color: #cbd5e1; margin-bottom: 2px; font-weight: 600; }
-  .pillar .p-ten.me { color: var(--gold); }
-  .pillar .p-char { font-size: 22px; font-weight: 800; line-height: 1.15; }
-  .pillar .p-hanja { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
-  .pillar .p-char-b { font-size: 22px; font-weight: 800; line-height: 1.15; }
-  .pillar .p-ten-b { font-size: 11px; color: #cbd5e1; margin-top: 3px; font-weight: 600; }
-  .pillar .p-sinsal {
-    margin-top: 7px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.1);
-    width: 90%; font-size: 10.5px; color: var(--gold); line-height: 1.35; min-height: 18px;
-  }
-  .el-0 { color: #5eead4; }
-  .el-1 { color: #fda4af; }
-  .el-2 { color: #fcd34d; }
-  .el-3 { color: #e2e8f0; }
-  .el-4 { color: #7dd3fc; }
 
-  .sec-title { font-size: 13px; color: var(--muted); margin-bottom: 8px; margin-top: 4px; }
-  .summary-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-  .tag {
-    font-size: 12px; padding: 5px 10px; border-radius: 99px;
-    background: rgba(232,198,128,0.12); border: 1px solid rgba(232,198,128,0.3);
-    color: var(--gold); font-weight: 600;
+  /* 풀 스펙 만세력 표 */
+  .ms-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    background: #0d1321;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(232,198,128,0.2);
+    margin-bottom: 12px;
+    table-layout: fixed;
   }
-  .sinsal-list {
-    background: #0d1321; border-radius: 12px; padding: 12px 14px;
-    margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.08);
+  .ms-table th, .ms-table td {
+    padding: 7px 3px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    border-right: 1px solid rgba(255,255,255,0.06);
+    vertical-align: middle;
+    word-break: keep-all;
   }
-  .sinsal-item { font-size: 13px; line-height: 1.55; color: #e2e5ec; margin-bottom: 6px; }
-  .sinsal-item:last-child { margin-bottom: 0; }
-  .sinsal-item b { color: var(--gold); }
+  .ms-table th:last-child, .ms-table td:last-child { border-right: none; }
+  .ms-head th {
+    background: rgba(232,198,128,0.1);
+    font-size: 12px; color: var(--gold); font-weight: 700; padding: 9px 3px;
+  }
+  .ms-head .sub { font-size: 11px; color: var(--muted); font-weight: 500; display: block; margin-top: 2px; }
+  .ms-ch { background: rgba(232, 198, 128, 0.08); font-size: 11.5px; color: #fcd34d; font-weight: 600; }
+  .ms-ten { font-size: 12px; color: #e2e8f0; font-weight: 600; }
+  .ms-ten.me { color: var(--gold); font-weight: 700; }
+  .hanja-box {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border-radius: 10px;
+    font-size: 26px; font-weight: 800; color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    margin: 2px 0;
+  }
+  .bg-0 { background: #16a34a; } /* 목 */
+  .bg-1 { background: #dc2626; } /* 화 */
+  .bg-2 { background: #d97706; } /* 토 */
+  .bg-3 { background: #e2e8f0; color: #111827 !important; } /* 금 */
+  .bg-4 { background: #334155; } /* 수 */
 
-  .insight-title { font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
-  .insight-body { font-size: 14px; line-height: 1.65; color: #e2e5ec; }
+  .ms-jijang { font-size: 11px; line-height: 1.45; color: #cbd5e1; }
+  .ms-12un { font-size: 11.5px; color: #f8fafc; font-weight: 600; }
+  .ms-12un .sub-un { font-size: 10.5px; color: var(--muted); font-weight: 400; display: block; }
+  .ms-nap { font-size: 11.5px; color: #93c5fd; font-weight: 600; }
+  .ms-rel { background: rgba(232, 198, 128, 0.06); font-size: 11px; color: #fde68a; line-height: 1.45; }
+
+  .meta-bar {
+    background: #0d1321; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+    font-size: 12.5px; line-height: 1.6; text-align: center;
+  }
+  .meta-bar .ohang { font-weight: 700; color: var(--text); margin-bottom: 3px; }
+  .meta-bar .gong { color: var(--muted); font-size: 12px; }
+
+  .toggles {
+    display: flex; justify-content: space-around; align-items: center;
+    background: #0d1321; border-radius: 10px; padding: 9px 6px; margin-bottom: 12px;
+    border: 1px solid rgba(232,198,128,0.18);
+    font-size: 12px; color: var(--text);
+  }
+  .toggles label {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 0; color: var(--text); font-weight: 600; cursor: pointer;
+  }
+  .toggles input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--gold); }
+
+  .sinsal-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    background: #0d1321; border-radius: 10px; padding: 10px 4px;
+    border: 1px solid rgba(255,255,255,0.08);
+    text-align: center; margin-bottom: 14px;
+  }
+  .sinsal-col { font-size: 11px; line-height: 1.55; color: #e2e8f0; }
+  .sinsal-col .gui { color: #7dd3fc; font-weight: 600; }
+  .sinsal-col .sal { color: #fda4af; }
+  .sinsal-col .gm { color: var(--gold); font-weight: 600; }
+
   .cta {
     display: block; text-align: center; text-decoration: none;
     background: linear-gradient(135deg, #e8c680, #d4a853);
     color: #111827; font-weight: 800; font-size: 16px;
-    padding: 16px; border-radius: 12px; margin-top: 18px;
+    padding: 15px; border-radius: 12px; margin-top: 10px;
   }
   .cta-sub { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .hidden { display: none !important; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="brand">
-    <span>하나만세력 · 십성 &amp; 신살</span>
+    <span>하나만세력 · 정밀 원국</span>
     <span class="handle">@saju_is_hana</span>
   </div>
 
-  <h1>내 사주 여덟 글자<br><em>십성 · 신살</em>까지 한눈에 보기</h1>
-  <p class="lead">양력 생년월일을 넣으면 사주 팔자, 각 글자의 십성과 내 사주에 숨은 신살까지 바로 정리해 드려요.</p>
+  <h1>내 사주 여덟 글자<br><em>십성 · 지장간 · 신살</em>까지</h1>
+  <p class="lead">양력 생년월일과 태어난 시간을 넣으면 12운성·납음·형충회합·공망·귀인까지 한눈에 확인돼요.</p>
 
   <div class="box">
     <label>생년월일 (양력)</label>
     <div class="row">
-      <input type="number" id="year" placeholder="1990" value="1984" min="1940" max="2025">
+      <input type="number" id="year" placeholder="1984" value="1984" min="1940" max="2025">
       <input type="number" id="month" placeholder="월" value="2" min="1" max="12">
       <input type="number" id="day" placeholder="일" value="14" min="1" max="31">
     </div>
@@ -137,11 +174,11 @@
         <option value="3">묘시 (05:30~07:29)</option>
         <option value="4">진시 (07:30~09:29)</option>
         <option value="5">사시 (09:30~11:29)</option>
-        <option value="6" selected>오시 (11:30~13:29)</option>
+        <option value="6">오시 (11:30~13:29)</option>
         <option value="7">미시 (13:30~15:29)</option>
         <option value="8">신시 (15:30~17:29)</option>
         <option value="9">유시 (17:30~19:29)</option>
-        <option value="10">술시 (19:30~21:29)</option>
+        <option value="10" selected>술시 (19:30~21:29)</option>
         <option value="11">해시 (21:30~23:29)</option>
       </select>
     </div>
@@ -149,15 +186,19 @@
   </div>
 
   <div class="box result" id="resultBox">
-    <div class="sec-title">내 사주 원국 · 십성 · 신살</div>
-    <div class="pillars" id="pillars"></div>
-    <div class="summary-tags" id="summaryTags"></div>
+    <table class="ms-table" id="msTable"></table>
 
-    <div class="sec-title">내 사주 주요 신살 풀이</div>
-    <div class="sinsal-list" id="sinsalList"></div>
+    <div class="meta-bar" id="metaBar"></div>
 
-    <div class="insight-title" id="insightTitle"></div>
-    <div class="insight-body" id="insightBody"></div>
+    <div class="toggles">
+      <label><input type="checkbox" checked onchange="toggleRow('row-ten', this.checked)"> 십성</label>
+      <label><input type="checkbox" checked onchange="toggleSec('sinsalGrid', this.checked)"> 신살</label>
+      <label><input type="checkbox" checked onchange="toggleRow('row-12un', this.checked)"> 12운성</label>
+      <label><input type="checkbox" checked onchange="toggleRow('row-rel', this.checked)"> 형충회합</label>
+    </div>
+
+    <div class="sinsal-grid" id="sinsalGrid"></div>
+
     <a class="cta" href="https://kmong.com/gig/897490" target="_blank">사주 공부는 여기서 →</a>
     <div class="cta-sub">『사주, 여덟 글자를 읽다』 · 기초부터 만세력 풀이까지</div>
   </div>
@@ -168,11 +209,61 @@ const stems = ["갑","을","병","정","무","기","경","신","임","계"];
 const stemsH = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
 const branches = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
 const branchesH = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
-const animals = ["쥐띠","소띠","호랑이띠","토끼띠","용띠","뱀띠","말띠","양띠","원숭이띠","닭띠","개띠","돼지띠"];
-const branchMainStem = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];
 const termDays = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
 
-function getElement(stemIdx) { return Math.floor(stemIdx / 2); }
+// 지장간 [초기, 중기, 정기] (없으면 -1)
+const jijanggan = [
+  [8, -1, 9], // 자: 임, -, 계
+  [9, 7, 5],  // 축: 계, 신, 기
+  [4, 2, 0],  // 인: 무, 병, 갑
+  [0, -1, 1], // 묘: 갑, -, 을
+  [1, 9, 4],  // 진: 을, 계, 무
+  [4, 6, 2],  // 사: 무, 경, 병
+  [2, 5, 3],  // 오: 병, 기, 정
+  [3, 1, 5],  // 미: 정, 을, 기
+  [4, 8, 6],  // 신: 무, 임, 경
+  [6, -1, 7], // 유: 경, -, 신
+  [7, 3, 4],  // 술: 신, 정, 무
+  [4, 0, 8]   // 해: 무, 갑, 임
+];
+
+const un12Names = ["장생","목욕","관대","건록","제왕","쇠","병","사","묘","절","태","양"];
+// 천간별 장생지 인덱스 & 순역 (1:순행, -1:역행)
+const un12Start = [
+  [11, 1], [6, -1], [2, 1], [9, -1], [2, 1],
+  [9, -1], [5, 1], [0, -1], [8, 1], [3, -1]
+];
+
+function get12Un(stemIdx, branchIdx) {
+  const [startB, dir] = un12Start[stemIdx];
+  const diff = ((branchIdx - startB) * dir + 12) % 12;
+  return un12Names[diff];
+}
+
+// 60갑자 납음오행 (30쌍, index = 0..29)
+const napeum30 = [
+  "해중금","노중화","대림목","노방토","검봉금","산두화",
+  "간하수","성두토","백랍금","양류목","정천수","옥상토",
+  "벽력화","송백목","장류수","사중금","산하화","평지목",
+  "벽상토","금박금","복등화","천하수","대역토","차천금",
+  "상자목","대계수","사중토","천상화","석류목","대해수"
+];
+
+function getNapeum(s, b) {
+  for (let k = 0; k < 60; k++) {
+    if (k % 10 === s && k % 12 === b) return napeum30[Math.floor(k / 2)];
+  }
+  return "-";
+}
+
+function getEl(stemIdx) { return Math.floor(stemIdx / 2); }
+function getBranchEl(b) {
+  if ([2,3].includes(b)) return 0; // 목
+  if ([5,6].includes(b)) return 1; // 화
+  if ([1,4,7,10].includes(b)) return 2; // 토
+  if ([8,9].includes(b)) return 3; // 금
+  return 4; // 수
+}
 
 function getTenGod(meStem, targetStem) {
   const meEl = Math.floor(meStem / 2);
@@ -186,78 +277,74 @@ function getTenGod(meStem, targetStem) {
   return sameYY ? "편인" : "정인";
 }
 
-function getGroup(ten) {
-  if (ten === "비견" || ten === "겁재") return "비겁";
-  if (ten === "식신" || ten === "상관") return "식상";
-  if (ten === "편재" || ten === "정재") return "재성";
-  if (ten === "편관" || ten === "정관") return "관성";
-  return "인성";
+function getGongmang(s, b) {
+  const startB = (b - s + 12) % 12;
+  return [(startB + 10) % 12, (startB + 11) % 12];
 }
 
-// 12신살 전체 (삼합 생지 기준: 신자진->신(8), 인오술->인(2), 사유축->사(5), 해묘미->해(11))
+// 천간 충/합 체크
+function getStemRel(s, allStems) {
+  if (s < 0) return "-";
+  let chung = 0, hap = 0;
+  allStems.forEach(o => {
+    if (o < 0) return;
+    if (Math.abs(s - o) === 6) chung++;
+    if ((s + 5) % 10 === o) hap++;
+  });
+  let str = "";
+  if (chung > 0) str += "충".repeat(chung);
+  if (hap > 0) str += "합".repeat(hap);
+  return str || "-";
+}
+
+// 지지 형충회합 체크
+function getBranchRel(idx, cols) {
+  const b = cols[idx].b;
+  if (b < 0) return "-";
+  const res = [];
+  const samhapGroups = [[2,6,10],[5,9,1],[8,0,4],[11,3,7]];
+  const yukHap = [[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+  const amHap = [[0,10],[1,2],[3,8],[5,9],[6,11]];
+  const chungs = [[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
+
+  cols.forEach((other, oIdx) => {
+    if (oIdx === idx || other.b < 0) return;
+    const ob = other.b;
+    // 충
+    if (chungs.some(([x,y]) => (x===b && y===ob) || (y===b && x===ob))) res.push("충");
+    // 육합
+    if (yukHap.some(([x,y]) => (x===b && y===ob) || (y===b && x===ob))) res.push("육합");
+    // 암합
+    if (amHap.some(([x,y]) => (x===b && y===ob) || (y===b && x===ob))) res.push("암합");
+    // 삼합(반합 포함)
+    if (b !== ob && samhapGroups.some(g => g.includes(b) && g.includes(ob))) res.push("삼합");
+  });
+  return res.length ? Array.from(new Set(res)).join("<br>") : "-";
+}
+
+// 12신살
 const twelveNames = ["지살","도화살","월살","망신살","장성살","반안살","역마살","육해살","화개살","겁살","재살","천살"];
-function getTwelveSal(baseBranch, targetBranch) {
+function getTwelveSal(baseB, targetB) {
   let start = 8;
-  if ([8, 0, 4].includes(baseBranch)) start = 8;
-  else if ([2, 6, 10].includes(baseBranch)) start = 2;
-  else if ([5, 9, 1].includes(baseBranch)) start = 5;
+  if ([8,0,4].includes(baseB)) start = 8;
+  else if ([2,6,10].includes(baseB)) start = 2;
+  else if ([5,9,1].includes(baseB)) start = 5;
   else start = 11;
-  const idx = (targetBranch - start + 12) % 12;
-  return twelveNames[idx];
+  return twelveNames[(targetB - start + 12) % 12];
 }
 
-// 천을귀인
-const guiinMap = {
-  0: [1, 7], 4: [1, 7], 6: [1, 7],
-  1: [0, 8], 5: [0, 8],
-  2: [11, 9], 3: [11, 9],
-  7: [2, 6],
-  8: [5, 3], 9: [5, 3]
-};
+// 귀인·신살 전체
+const taegukMap = { 0:[0,6], 1:[0,6], 2:[3,9], 3:[3,9], 4:[4,10,1,7], 5:[4,10,1,7], 6:[2,11], 7:[2,11], 8:[5,8], 9:[5,8] };
+const hakdangMap = { 0:11, 1:6, 2:2, 3:9, 4:2, 5:9, 6:5, 7:0, 8:8, 9:3 };
+const mungokMap = { 0:11, 1:0, 2:2, 3:3, 4:2, 5:3, 6:5, 7:6, 8:8, 9:9 };
+const woldeokMap = { 2:2, 6:2, 10:2, 8:8, 0:8, 4:8, 11:0, 3:0, 7:0, 5:6, 9:6, 1:6 }; // 월지 기준 천간
+const cheoneulMap = { 0:[1,7], 4:[1,7], 6:[1,7], 1:[0,8], 5:[0,8], 2:[11,9], 3:[11,9], 7:[2,6], 8:[5,3], 9:[5,3] };
 
-// 홍염살
-const hongyeomMap = { 0: 6, 1: 6, 2: 2, 3: 7, 4: 4, 5: 4, 6: 10, 7: 9, 8: 0, 9: 8 };
-// 양인살
-const yanginMap = { 0: 3, 2: 6, 4: 6, 6: 9, 8: 0 };
-
-const sinsalDesc = {
-  "천을귀인": "최고의 길신. 막히거나 힘들 때 결정적으로 돕는 귀인이 나타나는 복.",
-  "도화살": "사람의 시선을 끄는 매력과 인기, 대중·콘텐츠 감각이 살아나는 살.",
-  "역마살": "이동·변화·해외·활동력이 강해 움직일수록 돈과 기회가 붙는 살.",
-  "화개살": "예술성·직관·집중력이 깊어 혼자만의 연구나 창작에 강한 살.",
-  "장성살": "중심을 잡고 판을 이끄는 리더십, 자존심과 책임감이 강한 기운.",
-  "반안살": "안정적인 자리와 승진·합격운, 위기를 피해 편히 올라타는 기운.",
-  "지살": "새로운 시작과 독립심, 직접 발로 뛰며 판을 여는 개척의 기운.",
-  "재살": "위기 상황에서 머리가 빠르게 도는 지혜와 감각(수옥살).",
-  "겁살": "강한 승부욕과 돌파력, 경쟁에서 지지 않으려는 에너지.",
-  "천살": "예상 밖의 변수나 하늘의 뜻처럼 피하기 어려운 흐름을 뜻하는 살.",
-  "월살": "막힘을 뚫고 밤을 밝히는 인내심, 천천히 빛을 보는 고초살.",
-  "망신살": "숨기기보다 드러내고 표현할수록 오히려 흉이 풀리는 기운.",
-  "육해살": "섬세하고 예민한 감각, 건강과 컨디션 관리에 신경 쓰면 좋은 기운.",
-  "백호대살": "위기 돌파력과 강한 추진력, 전문 분야에서 압도적인 존재감을 내는 살.",
-  "괴강살": "타고난 카리스마와 결단력, 리더십과 자존심이 강한 우두머리 기질.",
-  "홍염살": "은근한 매력과 표현력, 사람 마음을 자연스럽게 끌어당기는 다정함.",
-  "양인살": "칼처럼 날카로운 결단과 승부욕, 프로페셔널한 직무에서 빛나는 힘."
-};
-
-function getPillarSinsal(s, b, dStem, dBranch, yBranch, isDay) {
-  const list = new Set();
-  // 12신살 (년지 기준 + 일지 기준)
-  list.add(getTwelveSal(yBranch, b));
-  list.add(getTwelveSal(dBranch, b));
-  // 천을귀인
-  if (guiinMap[dStem] && guiinMap[dStem].includes(b)) list.add("천을귀인");
-  // 홍염살
-  if (hongyeomMap[dStem] === b) list.add("홍염살");
-  // 양인살
-  if (yanginMap[dStem] === b) list.add("양인살");
-  // 백호·괴강 (일주 기준)
-  if (isDay) {
-    const sb = `${s}-${b}`;
-    if (["0-4","1-7","2-10","3-1","4-4","8-10","9-1"].includes(sb)) list.add("백호대살");
-    if (["6-4","6-10","8-4","8-10"].includes(sb)) list.add("괴강살");
-  }
-  return Array.from(list);
+function toggleRow(cls, show) {
+  document.querySelectorAll('.' + cls).forEach(el => el.classList.toggle('hidden', !show));
+}
+function toggleSec(id, show) {
+  document.getElementById(id).classList.toggle('hidden', !show);
 }
 
 function calc() {
@@ -292,73 +379,114 @@ function calc() {
 
   const cols = [
     { label: "시주", s: sStem, b: sBranch, isMe: false },
-    { label: "일주 (나)", s: dStem, b: dBranch, isMe: true },
+    { label: "일주", s: dStem, b: dBranch, isMe: true },
     { label: "월주", s: mStem, b: mBranch, isMe: false },
-    { label: "년주 (띠)", s: yStem, b: yBranch, isMe: false }
+    { label: "년주", s: yStem, b: yBranch, isMe: false }
   ];
 
-  const groupCounts = { "비겁": 0, "식상": 0, "재성": 0, "관성": 0, "인성": 0 };
-  const allSinsal = new Set();
+  const allStems = cols.map(c => c.s);
+  const yGong = getGongmang(yStem, yBranch);
+  const dGong = getGongmang(dStem, dBranch);
 
-  const pEl = document.getElementById("pillars");
-  pEl.innerHTML = cols.map(c => {
-    if (c.s < 0) {
-      return `<div class="pillar"><div class="p-label">${c.label}</div><div class="p-ten">-</div><div class="p-char">-</div><div class="p-hanja">미상</div><div class="p-char-b">-</div><div class="p-ten-b">-</div><div class="p-sinsal">-</div></div>`;
+  // 오행 개수
+  const elCnt = [0, 0, 0, 0, 0];
+  cols.forEach(c => {
+    if (c.s >= 0) {
+      elCnt[getEl(c.s)]++;
+      elCnt[getBranchEl(c.b)]++;
     }
-    const sTen = c.isMe ? "일간(나)" : getTenGod(dStem, c.s);
-    const bStem = branchMainStem[c.b];
-    const bTen = getTenGod(dStem, bStem);
+  });
 
-    if (!c.isMe) groupCounts[getGroup(sTen)]++;
-    groupCounts[getGroup(bTen)]++;
+  // 테이블 조립
+  let html = `<tr class="ms-head">` + cols.map(c =>
+    `<th>${c.label}<span class="sub">${c.s >= 0 ? `(${stems[c.s]}${branches[c.b]})` : '(미상)'}</span></th>`
+  ).join("") + `</tr>`;
 
-    const sEl = getElement(c.s);
-    const bEl = getElement(bStem);
-    const sals = getPillarSinsal(c.s, c.b, dStem, dBranch, yBranch, c.isMe);
-    sals.forEach(x => allSinsal.add(x));
+  // 천간 충/합
+  html += `<tr>` + cols.map(c => `<td class="ms-ch">${getStemRel(c.s, allStems)}</td>`).join("") + `</tr>`;
 
-    return `<div class="pillar">
-      <div class="p-label">${c.label}</div>
-      <div class="p-ten ${c.isMe ? 'me' : ''}">${sTen}</div>
-      <div class="p-char el-${sEl}">${stems[c.s]}</div>
-      <div class="p-hanja">${stemsH[c.s]}${branchesH[c.b]}</div>
-      <div class="p-char-b el-${bEl}">${branches[c.b]}</div>
-      <div class="p-ten-b">${bTen}</div>
-      <div class="p-sinsal">${sals.length ? sals.join("<br>") : "·"}</div>
-    </div>`;
+  // 천간 십성
+  html += `<tr class="row-ten">` + cols.map(c => {
+    if (c.s < 0) return `<td class="ms-ten">-</td>`;
+    return `<td class="ms-ten ${c.isMe ? 'me' : ''}">${c.isMe ? '일간(나)' : getTenGod(dStem, c.s)}</td>`;
+  }).join("") + `</tr>`;
+
+  // 한자 천간+지지 박스
+  html += `<tr>` + cols.map(c => {
+    if (c.s < 0) return `<td>-</td>`;
+    return `<td>
+      <div><span class="hanja-box bg-${getEl(c.s)}">${stemsH[c.s]}</span></div>
+      <div><span class="hanja-box bg-${getBranchEl(c.b)}">${branchesH[c.b]}</span></div>
+    </td>`;
+  }).join("") + `</tr>`;
+
+  // 지지 십성
+  html += `<tr class="row-ten">` + cols.map(c => {
+    if (c.s < 0) return `<td class="ms-ten">-</td>`;
+    const mainS = jijanggan[c.b][2];
+    return `<td class="ms-ten">${getTenGod(dStem, mainS)}</td>`;
+  }).join("") + `</tr>`;
+
+  // 지장간
+  html += `<tr>` + cols.map(c => {
+    if (c.s < 0) return `<td class="ms-jijang">-</td>`;
+    const arr = jijanggan[c.b].map(js => {
+      if (js < 0) return `- -`;
+      return `${stemsH[js]} ${getTenGod(dStem, js)}`;
+    });
+    return `<td class="ms-jijang">${arr.join("<br>")}</td>`;
+  }).join("") + `</tr>`;
+
+  // 12운성 (일간기준 / 자좌)
+  html += `<tr class="row-12un">` + cols.map(c => {
+    if (c.s < 0) return `<td class="ms-12un">-</td>`;
+    return `<td class="ms-12un">${get12Un(dStem, c.b)}<span class="sub-un">(${get12Un(c.s, c.b)})</span></td>`;
+  }).join("") + `</tr>`;
+
+  // 납음오행
+  html += `<tr>` + cols.map(c => `<td class="ms-nap">${c.s >= 0 ? getNapeum(c.s, c.b) : '-'}</td>`).join("") + `</tr>`;
+
+  // 형충회합
+  html += `<tr class="row-rel">` + cols.map((c, idx) => `<td class="ms-rel">${getBranchRel(idx, cols)}</td>`).join("") + `</tr>`;
+
+  document.getElementById("msTable").innerHTML = html;
+
+  // 오행 + 공망 + 천을귀인 + 월령
+  const ce = cheoneulMap[dStem].map(x => branchesH[x]).join("");
+  const wl = stemsH[jijanggan[mBranch][2]];
+  document.getElementById("metaBar").innerHTML = `
+    <div class="ohang">木 ${elCnt[0]} , 火 ${elCnt[1]} , 土 ${elCnt[2]} , 金 ${elCnt[3]} , 水 ${elCnt[4]}</div>
+    <div class="gong">공망:[년]${branchesH[yGong[0]]}${branchesH[yGong[1]]} [일]${branchesH[dGong[0]]}${branchesH[dGong[1]]} · 천을귀인:${ce} · 월령:${wl}</div>
+  `;
+
+  // 하단 상세 신살 목록
+  document.getElementById("sinsalGrid").innerHTML = cols.map(c => {
+    if (c.s < 0) return `<div class="sinsal-col">-</div>`;
+    const lines = [];
+    if (yGong.includes(c.b)) lines.push(`<span class="gm">[년]공망</span>`);
+    if (dGong.includes(c.b)) lines.push(`<span class="gm">[일]공망</span>`);
+    lines.push(getTwelveSal(yBranch, c.b));
+    lines.push(getTwelveSal(dBranch, c.b));
+
+    // 귀인
+    if (taegukMap[dStem].includes(c.b)) lines.push(`<span class="gui">태극귀인</span>`);
+    if (hakdangMap[dStem] === c.b) lines.push(`<span class="gui">학당귀인</span>`);
+    if (mungokMap[dStem] === c.b) lines.push(`<span class="gui">문곡귀인</span>`);
+    if (cheoneulMap[dStem].includes(c.b)) lines.push(`<span class="gui">천을귀인</span>`);
+    if (woldeokMap[mBranch] === c.s) lines.push(`<span class="gui">월덕귀인</span>`);
+
+    // 흉살/특수살
+    if (c.isMe && ["0-4","1-7","2-10","3-1","4-4","8-10","9-1"].includes(`${c.s}-${c.b}`)) lines.push(`<span class="sal">백호살</span>`);
+    if (c.isMe && ["6-4","6-10","8-4","8-10"].includes(`${c.s}-${c.b}`)) lines.push(`<span class="sal">괴강살</span>`);
+    if ([3,6,9,0].includes(c.b) && [0,2,4,6,8].includes(c.s) && ((c.s===0&&c.b===3)||(c.s===2&&c.b===6)||(c.s===4&&c.b===6)||(c.s===6&&c.b===9)||(c.s===8&&c.b===0))) lines.push(`<span class="sal">양인살</span>`);
+    if ([0,4,5,6,7,8].includes(c.s) && [4,6,9,10].includes(c.b)) {
+      if ((c.s===0&&c.b===9)||(c.s===6&&c.b===10)||(c.s===4&&c.b===4)||(c.s===5&&c.b===4)) lines.push(`<span class="sal">현침살</span>`);
+    }
+    if (c.s===0 && c.b===0) lines.push(`<span class="sal">현침살</span>`);
+
+    return `<div class="sinsal-col">${lines.join("<br>")}</div>`;
   }).join("");
 
-  document.getElementById("summaryTags").innerHTML = Object.entries(groupCounts)
-    .filter(([_, cnt]) => cnt > 0)
-    .map(([k, cnt]) => `<span class="tag">${k} ${cnt}</span>`)
-    .join("");
-
-  const sinEl = document.getElementById("sinsalList");
-  if (allSinsal.size > 0) {
-    sinEl.innerHTML = Array.from(allSinsal)
-      .map(s => `<div class="sinsal-item"><b>${s}</b> · ${sinsalDesc[s]}</div>`)
-      .join("");
-  } else {
-    sinEl.innerHTML = `<div class="sinsal-item">두드러진 흉살 없이 균형 잡힌 사주예요.</div>`;
-  }
-
-  const myBranches = [yBranch, mBranch, dBranch, sBranch].filter(x => x >= 0);
-  const matched = [];
-  if (myBranches.includes(6)) matched.push("오(午·말)");
-  if (myBranches.includes(3)) matched.push("묘(卯·토끼)");
-  if (myBranches.includes(11)) matched.push("해(亥·돼지)");
-
-  let title = "", body = "";
-  if (matched.length > 0) {
-    title = `✨ 2027년 합(合) 들어오는 글자: ${matched.join(", ")}`;
-    body = `내 일간 <strong>‘${stems[dStem]}${stemsH[dStem]}’</strong> 기준으로 위 십성과 신살을 함께 보세요. 2027년 정미년과 합이 드는 글자가 내 사주에서 어떤 십성인지 알면 돈·자리 타이밍을 정확히 읽을 수 있어요.`;
-  } else {
-    title = `📌 ${animals[yBranch]} · 일간 '${stems[dStem]}${stemsH[dStem]}' 기준`;
-    body = `내 사주의 <strong>${Object.entries(groupCounts).filter(([_,c])=>c>0).map(([k,c])=>`${k}(${c})`).join("·")}</strong> 구성과 신살이 2027년 운의 방향을 결정해요. 각 글자가 내 삶에서 어떻게 작동하는지 직접 풀어보세요.`;
-  }
-
-  document.getElementById("insightTitle").innerHTML = title;
-  document.getElementById("insightBody").innerHTML = body;
   document.getElementById("resultBox").style.display = "block";
 }
 calc();
