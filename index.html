@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>하나만세력 · @saju_is_hana</title>
+<style>
+  :root {
+    --bg: #0f1626;
+    --card: #172036;
+    --card-border: rgba(232, 198, 128, 0.22);
+    --gold: #e8c680;
+    --text: #f6f3ec;
+    --muted: #9aa3b5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 24px 16px 48px;
+  }
+  .wrap { width: 100%; max-width: 420px; }
+  .brand {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--muted);
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(232, 198, 128, 0.2);
+    margin-bottom: 24px;
+  }
+  .brand span.handle { color: var(--gold); font-weight: 600; }
+  h1 { font-size: 25px; line-height: 1.35; font-weight: 700; margin-bottom: 10px; }
+  h1 em { font-style: normal; color: var(--gold); }
+  .lead { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 22px; }
+  .box {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 18px;
+  }
+  label { display: block; font-size: 13px; color: var(--gold); margin-bottom: 8px; font-weight: 600; }
+  .row { display: flex; gap: 8px; margin-bottom: 14px; }
+  input, select {
+    width: 100%; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: #0d1321; color: var(--text); font-size: 15px;
+    outline: none;
+  }
+  input:focus, select:focus { border-color: var(--gold); }
+  .btn {
+    width: 100%; padding: 15px; border: none; border-radius: 12px;
+    background: var(--gold); color: #111827; font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: opacity 0.15s;
+  }
+  .btn:active { opacity: 0.85; }
+  .result { display: none; }
+  .pillars {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    margin: 14px 0 16px; text-align: center;
+  }
+  .pillar {
+    background: #0d1321; border: 1px solid rgba(232,198,128,0.18);
+    border-radius: 12px; padding: 10px 4px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .pillar .p-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+  .pillar .p-ten { font-size: 11px; color: #cbd5e1; margin-bottom: 2px; font-weight: 600; }
+  .pillar .p-ten.me { color: var(--gold); }
+  .pillar .p-char { font-size: 22px; font-weight: 800; line-height: 1.15; }
+  .pillar .p-hanja { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+  .pillar .p-char-b { font-size: 22px; font-weight: 800; line-height: 1.15; }
+  .pillar .p-ten-b { font-size: 11px; color: #cbd5e1; margin-top: 3px; font-weight: 600; }
+  .pillar .p-sinsal {
+    margin-top: 7px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.1);
+    width: 90%; font-size: 10.5px; color: var(--gold); line-height: 1.35; min-height: 18px;
+  }
+  .el-0 { color: #5eead4; }
+  .el-1 { color: #fda4af; }
+  .el-2 { color: #fcd34d; }
+  .el-3 { color: #e2e8f0; }
+  .el-4 { color: #7dd3fc; }
+
+  .sec-title { font-size: 13px; color: var(--muted); margin-bottom: 8px; margin-top: 4px; }
+  .summary-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .tag {
+    font-size: 12px; padding: 5px 10px; border-radius: 99px;
+    background: rgba(232,198,128,0.12); border: 1px solid rgba(232,198,128,0.3);
+    color: var(--gold); font-weight: 600;
+  }
+  .sinsal-list {
+    background: #0d1321; border-radius: 12px; padding: 12px 14px;
+    margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.08);
+  }
+  .sinsal-item { font-size: 13px; line-height: 1.55; color: #e2e5ec; margin-bottom: 6px; }
+  .sinsal-item:last-child { margin-bottom: 0; }
+  .sinsal-item b { color: var(--gold); }
+
+  .insight-title { font-size: 16px; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+  .insight-body { font-size: 14px; line-height: 1.65; color: #e2e5ec; }
+  .cta {
+    display: block; text-align: center; text-decoration: none;
+    background: linear-gradient(135deg, #e8c680, #d4a853);
+    color: #111827; font-weight: 800; font-size: 16px;
+    padding: 16px; border-radius: 12px; margin-top: 18px;
+  }
+  .cta-sub { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <span>하나만세력 · 십성 &amp; 신살</span>
+    <span class="handle">@saju_is_hana</span>
+  </div>
+
+  <h1>내 사주 여덟 글자<br><em>십성 · 신살</em>까지 한눈에 보기</h1>
+  <p class="lead">양력 생년월일을 넣으면 사주 팔자, 각 글자의 십성과 내 사주에 숨은 신살까지 바로 정리해 드려요.</p>
+
+  <div class="box">
+    <label>생년월일 (양력)</label>
+    <div class="row">
+      <input type="number" id="year" placeholder="1990" value="1984" min="1940" max="2025">
+      <input type="number" id="month" placeholder="월" value="2" min="1" max="12">
+      <input type="number" id="day" placeholder="일" value="14" min="1" max="31">
+    </div>
+    <label>태어난 시간 (모르면 '시간 모름' 선택)</label>
+    <div class="row">
+      <select id="hour">
+        <option value="-1">시간 모름</option>
+        <option value="0">자시 (23:30~01:29)</option>
+        <option value="1">축시 (01:30~03:29)</option>
+        <option value="2">인시 (03:30~05:29)</option>
+        <option value="3">묘시 (05:30~07:29)</option>
+        <option value="4">진시 (07:30~09:29)</option>
+        <option value="5">사시 (09:30~11:29)</option>
+        <option value="6" selected>오시 (11:30~13:29)</option>
+        <option value="7">미시 (13:30~15:29)</option>
+        <option value="8">신시 (15:30~17:29)</option>
+        <option value="9">유시 (17:30~19:29)</option>
+        <option value="10">술시 (19:30~21:29)</option>
+        <option value="11">해시 (21:30~23:29)</option>
+      </select>
+    </div>
+    <button class="btn" onclick="calc()">하나만세력 바로 보기</button>
+  </div>
+
+  <div class="box result" id="resultBox">
+    <div class="sec-title">내 사주 원국 · 십성 · 신살</div>
+    <div class="pillars" id="pillars"></div>
+    <div class="summary-tags" id="summaryTags"></div>
+
+    <div class="sec-title">내 사주 주요 신살 풀이</div>
+    <div class="sinsal-list" id="sinsalList"></div>
+
+    <div class="insight-title" id="insightTitle"></div>
+    <div class="insight-body" id="insightBody"></div>
+    <a class="cta" href="https://kmong.com/gig/897490" target="_blank">사주 공부는 여기서 →</a>
+    <div class="cta-sub">『사주, 여덟 글자를 읽다』 · 기초부터 만세력 풀이까지</div>
+  </div>
+</div>
+
+<script>
+const stems = ["갑","을","병","정","무","기","경","신","임","계"];
+const stemsH = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const branches = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
+const branchesH = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+const animals = ["쥐띠","소띠","호랑이띠","토끼띠","용띠","뱀띠","말띠","양띠","원숭이띠","닭띠","개띠","돼지띠"];
+const branchMainStem = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];
+const termDays = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
+
+function getElement(stemIdx) { return Math.floor(stemIdx / 2); }
+
+function getTenGod(meStem, targetStem) {
+  const meEl = Math.floor(meStem / 2);
+  const tEl = Math.floor(targetStem / 2);
+  const sameYY = (meStem % 2) === (targetStem % 2);
+  const diff = (tEl - meEl + 5) % 5;
+  if (diff === 0) return sameYY ? "비견" : "겁재";
+  if (diff === 1) return sameYY ? "식신" : "상관";
+  if (diff === 2) return sameYY ? "편재" : "정재";
+  if (diff === 3) return sameYY ? "편관" : "정관";
+  return sameYY ? "편인" : "정인";
+}
+
+function getGroup(ten) {
+  if (ten === "비견" || ten === "겁재") return "비겁";
+  if (ten === "식신" || ten === "상관") return "식상";
+  if (ten === "편재" || ten === "정재") return "재성";
+  if (ten === "편관" || ten === "정관") return "관성";
+  return "인성";
+}
+
+// 12신살 전체 (삼합 생지 기준: 신자진->신(8), 인오술->인(2), 사유축->사(5), 해묘미->해(11))
+const twelveNames = ["지살","도화살","월살","망신살","장성살","반안살","역마살","육해살","화개살","겁살","재살","천살"];
+function getTwelveSal(baseBranch, targetBranch) {
+  let start = 8;
+  if ([8, 0, 4].includes(baseBranch)) start = 8;
+  else if ([2, 6, 10].includes(baseBranch)) start = 2;
+  else if ([5, 9, 1].includes(baseBranch)) start = 5;
+  else start = 11;
+  const idx = (targetBranch - start + 12) % 12;
+  return twelveNames[idx];
+}
+
+// 천을귀인
+const guiinMap = {
+  0: [1, 7], 4: [1, 7], 6: [1, 7],
+  1: [0, 8], 5: [0, 8],
+  2: [11, 9], 3: [11, 9],
+  7: [2, 6],
+  8: [5, 3], 9: [5, 3]
+};
+
+// 홍염살
+const hongyeomMap = { 0: 6, 1: 6, 2: 2, 3: 7, 4: 4, 5: 4, 6: 10, 7: 9, 8: 0, 9: 8 };
+// 양인살
+const yanginMap = { 0: 3, 2: 6, 4: 6, 6: 9, 8: 0 };
+
+const sinsalDesc = {
+  "천을귀인": "최고의 길신. 막히거나 힘들 때 결정적으로 돕는 귀인이 나타나는 복.",
+  "도화살": "사람의 시선을 끄는 매력과 인기, 대중·콘텐츠 감각이 살아나는 살.",
+  "역마살": "이동·변화·해외·활동력이 강해 움직일수록 돈과 기회가 붙는 살.",
+  "화개살": "예술성·직관·집중력이 깊어 혼자만의 연구나 창작에 강한 살.",
+  "장성살": "중심을 잡고 판을 이끄는 리더십, 자존심과 책임감이 강한 기운.",
+  "반안살": "안정적인 자리와 승진·합격운, 위기를 피해 편히 올라타는 기운.",
+  "지살": "새로운 시작과 독립심, 직접 발로 뛰며 판을 여는 개척의 기운.",
+  "재살": "위기 상황에서 머리가 빠르게 도는 지혜와 감각(수옥살).",
+  "겁살": "강한 승부욕과 돌파력, 경쟁에서 지지 않으려는 에너지.",
+  "천살": "예상 밖의 변수나 하늘의 뜻처럼 피하기 어려운 흐름을 뜻하는 살.",
+  "월살": "막힘을 뚫고 밤을 밝히는 인내심, 천천히 빛을 보는 고초살.",
+  "망신살": "숨기기보다 드러내고 표현할수록 오히려 흉이 풀리는 기운.",
+  "육해살": "섬세하고 예민한 감각, 건강과 컨디션 관리에 신경 쓰면 좋은 기운.",
+  "백호대살": "위기 돌파력과 강한 추진력, 전문 분야에서 압도적인 존재감을 내는 살.",
+  "괴강살": "타고난 카리스마와 결단력, 리더십과 자존심이 강한 우두머리 기질.",
+  "홍염살": "은근한 매력과 표현력, 사람 마음을 자연스럽게 끌어당기는 다정함.",
+  "양인살": "칼처럼 날카로운 결단과 승부욕, 프로페셔널한 직무에서 빛나는 힘."
+};
+
+function getPillarSinsal(s, b, dStem, dBranch, yBranch, isDay) {
+  const list = new Set();
+  // 12신살 (년지 기준 + 일지 기준)
+  list.add(getTwelveSal(yBranch, b));
+  list.add(getTwelveSal(dBranch, b));
+  // 천을귀인
+  if (guiinMap[dStem] && guiinMap[dStem].includes(b)) list.add("천을귀인");
+  // 홍염살
+  if (hongyeomMap[dStem] === b) list.add("홍염살");
+  // 양인살
+  if (yanginMap[dStem] === b) list.add("양인살");
+  // 백호·괴강 (일주 기준)
+  if (isDay) {
+    const sb = `${s}-${b}`;
+    if (["0-4","1-7","2-10","3-1","4-4","8-10","9-1"].includes(sb)) list.add("백호대살");
+    if (["6-4","6-10","8-4","8-10"].includes(sb)) list.add("괴강살");
+  }
+  return Array.from(list);
+}
+
+function calc() {
+  const y = parseInt(document.getElementById("year").value, 10);
+  const m = parseInt(document.getElementById("month").value, 10);
+  const d = parseInt(document.getElementById("day").value, 10);
+  const hIdx = parseInt(document.getElementById("hour").value, 10);
+  if (!y || !m || !d) return;
+
+  let sy = y;
+  if (m < 2 || (m === 2 && d < 4)) sy -= 1;
+  const yStem = (sy - 4) % 10;
+  const yBranch = (sy - 4) % 12;
+
+  let mOffset = m - 2;
+  if (d < termDays[m - 1]) mOffset -= 1;
+  if (mOffset < 0) mOffset += 12;
+  const mBranch = (2 + mOffset) % 12;
+  const mStem = ((yStem % 5) * 2 + 2 + mOffset) % 10;
+
+  const utc1 = Date.UTC(1900, 0, 1);
+  const utc2 = Date.UTC(y, m - 1, d);
+  const diffDays = Math.floor((utc2 - utc1) / 86400000);
+  const dStem = ((0 + diffDays) % 10 + 10) % 10;
+  const dBranch = ((10 + diffDays) % 12 + 12) % 12;
+
+  let sStem = -1, sBranch = -1;
+  if (hIdx >= 0) {
+    sBranch = hIdx;
+    sStem = ((dStem % 5) * 2 + hIdx) % 10;
+  }
+
+  const cols = [
+    { label: "시주", s: sStem, b: sBranch, isMe: false },
+    { label: "일주 (나)", s: dStem, b: dBranch, isMe: true },
+    { label: "월주", s: mStem, b: mBranch, isMe: false },
+    { label: "년주 (띠)", s: yStem, b: yBranch, isMe: false }
+  ];
+
+  const groupCounts = { "비겁": 0, "식상": 0, "재성": 0, "관성": 0, "인성": 0 };
+  const allSinsal = new Set();
+
+  const pEl = document.getElementById("pillars");
+  pEl.innerHTML = cols.map(c => {
+    if (c.s < 0) {
+      return `<div class="pillar"><div class="p-label">${c.label}</div><div class="p-ten">-</div><div class="p-char">-</div><div class="p-hanja">미상</div><div class="p-char-b">-</div><div class="p-ten-b">-</div><div class="p-sinsal">-</div></div>`;
+    }
+    const sTen = c.isMe ? "일간(나)" : getTenGod(dStem, c.s);
+    const bStem = branchMainStem[c.b];
+    const bTen = getTenGod(dStem, bStem);
+
+    if (!c.isMe) groupCounts[getGroup(sTen)]++;
+    groupCounts[getGroup(bTen)]++;
+
+    const sEl = getElement(c.s);
+    const bEl = getElement(bStem);
+    const sals = getPillarSinsal(c.s, c.b, dStem, dBranch, yBranch, c.isMe);
+    sals.forEach(x => allSinsal.add(x));
+
+    return `<div class="pillar">
+      <div class="p-label">${c.label}</div>
+      <div class="p-ten ${c.isMe ? 'me' : ''}">${sTen}</div>
+      <div class="p-char el-${sEl}">${stems[c.s]}</div>
+      <div class="p-hanja">${stemsH[c.s]}${branchesH[c.b]}</div>
+      <div class="p-char-b el-${bEl}">${branches[c.b]}</div>
+      <div class="p-ten-b">${bTen}</div>
+      <div class="p-sinsal">${sals.length ? sals.join("<br>") : "·"}</div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("summaryTags").innerHTML = Object.entries(groupCounts)
+    .filter(([_, cnt]) => cnt > 0)
+    .map(([k, cnt]) => `<span class="tag">${k} ${cnt}</span>`)
+    .join("");
+
+  const sinEl = document.getElementById("sinsalList");
+  if (allSinsal.size > 0) {
+    sinEl.innerHTML = Array.from(allSinsal)
+      .map(s => `<div class="sinsal-item"><b>${s}</b> · ${sinsalDesc[s]}</div>`)
+      .join("");
+  } else {
+    sinEl.innerHTML = `<div class="sinsal-item">두드러진 흉살 없이 균형 잡힌 사주예요.</div>`;
+  }
+
+  const myBranches = [yBranch, mBranch, dBranch, sBranch].filter(x => x >= 0);
+  const matched = [];
+  if (myBranches.includes(6)) matched.push("오(午·말)");
+  if (myBranches.includes(3)) matched.push("묘(卯·토끼)");
+  if (myBranches.includes(11)) matched.push("해(亥·돼지)");
+
+  let title = "", body = "";
+  if (matched.length > 0) {
+    title = `✨ 2027년 합(合) 들어오는 글자: ${matched.join(", ")}`;
+    body = `내 일간 <strong>‘${stems[dStem]}${stemsH[dStem]}’</strong> 기준으로 위 십성과 신살을 함께 보세요. 2027년 정미년과 합이 드는 글자가 내 사주에서 어떤 십성인지 알면 돈·자리 타이밍을 정확히 읽을 수 있어요.`;
+  } else {
+    title = `📌 ${animals[yBranch]} · 일간 '${stems[dStem]}${stemsH[dStem]}' 기준`;
+    body = `내 사주의 <strong>${Object.entries(groupCounts).filter(([_,c])=>c>0).map(([k,c])=>`${k}(${c})`).join("·")}</strong> 구성과 신살이 2027년 운의 방향을 결정해요. 각 글자가 내 삶에서 어떻게 작동하는지 직접 풀어보세요.`;
+  }
+
+  document.getElementById("insightTitle").innerHTML = title;
+  document.getElementById("insightBody").innerHTML = body;
+  document.getElementById("resultBox").style.display = "block";
+}
+calc();
+</script>
+</body>
+</html>
