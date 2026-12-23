@@ -137,6 +137,27 @@
   .sinsal-col .sal { color: #fda4af; }
   .sinsal-col .gm { color: var(--gold); font-weight: 600; }
 
+  .core-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-bottom: 12px;
+  }
+  .core-pill {
+    background: rgba(232, 198, 128, 0.1);
+    border: 1px solid rgba(232, 198, 128, 0.35);
+    border-radius: 10px;
+    padding: 9px 6px;
+    text-align: center;
+  }
+  .core-pill .lbl { font-size: 11px; color: var(--gold); font-weight: 700; margin-bottom: 3px; }
+  .core-pill .val { font-size: 15px; font-weight: 800; color: var(--text); }
+  .core-pill .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .me-col { background: rgba(232, 198, 128, 0.05); }
+  .tag-me {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    color: var(--gold); background: rgba(232, 198, 128, 0.14);
+    border-radius: 4px; padding: 1px 5px; margin-top: 2px;
+  }
+
   .cta {
     display: block; text-align: center; text-decoration: none;
     background: linear-gradient(135deg, #e8c680, #d4a853);
@@ -186,6 +207,7 @@
   </div>
 
   <div class="box result" id="resultBox">
+    <div class="core-strip" id="coreStrip"></div>
     <table class="ms-table" id="msTable"></table>
 
     <div class="meta-bar" id="metaBar"></div>
@@ -207,8 +229,10 @@
 <script>
 const stems = ["갑","을","병","정","무","기","경","신","임","계"];
 const stemsH = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const stemInfo = ["갑목 · 양목","을목 · 음목","병화 · 양화","정화 · 음화","무토 · 양토","기토 · 음토","경금 · 양금","신금 · 음금","임수 · 양수","계수 · 음수"];
 const branches = ["자","축","인","묘","진","사","오","미","신","유","술","해"];
 const branchesH = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+const branchInfo = ["자수 · 쥐","축토 · 소","인목 · 호랑이","묘목 · 토끼","진토 · 용","사화 · 뱀","오화 · 말","미토 · 양","신금 · 원숭이","유금 · 닭","술토 · 개","해수 · 돼지"];
 const termDays = [6, 4, 6, 5, 6, 6, 7, 8, 8, 8, 7, 7];
 
 // 지장간 [초기, 중기, 정기] (없으면 -1)
@@ -397,26 +421,47 @@ function calc() {
     }
   });
 
+  // 상단 일간 · 일지 · 일주 요약
+  document.getElementById("coreStrip").innerHTML = `
+    <div class="core-pill">
+      <div class="lbl">일간 (나)</div>
+      <div class="val">${stemsH[dStem]} ${stems[dStem]}</div>
+      <div class="sub">${stemInfo[dStem]}</div>
+    </div>
+    <div class="core-pill">
+      <div class="lbl">일지 (배우자궁)</div>
+      <div class="val">${branchesH[dBranch]} ${branches[dBranch]}</div>
+      <div class="sub">${branchInfo[dBranch]}</div>
+    </div>
+    <div class="core-pill">
+      <div class="lbl">내 일주</div>
+      <div class="val">${stemsH[dStem]}${branchesH[dBranch]}</div>
+      <div class="sub">${stems[dStem]}${branches[dBranch]}일주</div>
+    </div>
+  `;
+
   // 테이블 조립
   let html = `<tr class="ms-head">` + cols.map(c =>
-    `<th>${c.label}<span class="sub">${c.s >= 0 ? `(${stems[c.s]}${branches[c.b]})` : '(미상)'}</span></th>`
+    `<th class="${c.isMe ? 'me-col' : ''}">${c.label}<span class="sub">${c.s >= 0 ? `(${stems[c.s]}${branches[c.b]})` : '(미상)'}</span></th>`
   ).join("") + `</tr>`;
 
   // 천간 충/합
-  html += `<tr>` + cols.map(c => `<td class="ms-ch">${getStemRel(c.s, allStems)}</td>`).join("") + `</tr>`;
+  html += `<tr>` + cols.map(c => `<td class="ms-ch ${c.isMe ? 'me-col' : ''}">${getStemRel(c.s, allStems)}</td>`).join("") + `</tr>`;
 
   // 천간 십성
   html += `<tr class="row-ten">` + cols.map(c => {
     if (c.s < 0) return `<td class="ms-ten">-</td>`;
-    return `<td class="ms-ten ${c.isMe ? 'me' : ''}">${c.isMe ? '일간(나)' : getTenGod(dStem, c.s)}</td>`;
+    return `<td class="ms-ten ${c.isMe ? 'me me-col' : ''}">${c.isMe ? '일간(나)' : getTenGod(dStem, c.s)}</td>`;
   }).join("") + `</tr>`;
 
   // 한자 천간+지지 박스
   html += `<tr>` + cols.map(c => {
     if (c.s < 0) return `<td>-</td>`;
-    return `<td>
+    return `<td class="${c.isMe ? 'me-col' : ''}">
       <div><span class="hanja-box bg-${getEl(c.s)}">${stemsH[c.s]}</span></div>
+      ${c.isMe ? '<div><span class="tag-me">일간</span></div>' : ''}
       <div><span class="hanja-box bg-${getBranchEl(c.b)}">${branchesH[c.b]}</span></div>
+      ${c.isMe ? '<div><span class="tag-me">일지</span></div>' : ''}
     </td>`;
   }).join("") + `</tr>`;
 
@@ -424,7 +469,8 @@ function calc() {
   html += `<tr class="row-ten">` + cols.map(c => {
     if (c.s < 0) return `<td class="ms-ten">-</td>`;
     const mainS = jijanggan[c.b][2];
-    return `<td class="ms-ten">${getTenGod(dStem, mainS)}</td>`;
+    const god = getTenGod(dStem, mainS);
+    return `<td class="ms-ten ${c.isMe ? 'me me-col' : ''}">${c.isMe ? `일지 · ${god}` : god}</td>`;
   }).join("") + `</tr>`;
 
   // 지장간
