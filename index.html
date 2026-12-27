@@ -888,6 +888,9 @@ function computeSaju(o){
     sol = s;
     lunarInfo = solarToLunar(sol.y, sol.m, sol.d);
   } else {
+    if (o.y < 1940 || o.y > 2030 || o.m < 1 || o.m > 12 || o.d < 1 || o.d > solarMonthDays(o.y, o.m)) {
+      return { error: "달력에 없는 날짜예요. 생년월일을 확인해 주세요." };
+    }
     sol = { y: o.y, m: o.m, d: o.d };
   }
 
