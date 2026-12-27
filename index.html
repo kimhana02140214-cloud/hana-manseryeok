@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>하나만세력 2.0 · @saju_is_hana</title>
 <meta name="description" content="양력·음력 생년월일과 태어난 시간을 넣으면 정밀 24절기로 사주 여덟 글자, 십성·지장간·12운성·형충회합·10년 대운과 오행 개수까지 무료로 확인하는 하나만세력.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kimhana02140214-cloud.github.io/hana-manseryeok/">
+<meta property="og:title" content="하나만세력 · 내 사주 여덟 글자 무료 만세력">
+<meta property="og:description" content="생년월일·시간만 넣으면 사주 팔자, 십성, 지장간, 12운성, 신살, 10년 대운까지 한눈에 확인">
+<meta property="og:image" content="https://kimhana02140214-cloud.github.io/hana-manseryeok/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="하나만세력">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
     --bg: #0f1626;
@@ -226,6 +236,29 @@
     border-radius: 10px; padding: 12px; font-size: 12px; color: var(--muted); line-height: 1.55; text-align: center;
   }
 
+  /* 세운(연운) */
+  .seun-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 8px; }
+  .se-card {
+    position: relative; background: var(--card2); border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 10px; padding: 9px 1px 6px; text-align: center; line-height: 1.3;
+  }
+  .se-card.cur {
+    border-color: var(--gold); background: rgba(232,198,128,0.16);
+    box-shadow: 0 0 0 1px rgba(232,198,128,0.5) inset;
+  }
+  .se-yr { font-size: 12px; font-weight: 800; color: var(--gold); letter-spacing: -0.2px; }
+  .se-hz { font-size: 21px; font-weight: 800; letter-spacing: 0.5px; margin: 3px 0 1px; line-height: 1.15; white-space: nowrap; }
+  .se-hz span { margin: 0 1px; }
+  .se-el0 { color: #4ade80; } /* 목 */
+  .se-el1 { color: #f87171; } /* 화 */
+  .se-el2 { color: #fbbf24; } /* 토 */
+  .se-el3 { color: #e2e8f0; } /* 금 */
+  .se-el4 { color: #60a5fa; } /* 수 */
+  .se-kr { font-size: 9.5px; color: var(--gold); font-weight: 600; margin-bottom: 3px; opacity: 0.85; }
+  .se-god { font-size: 10px; color: #e2e8f0; font-weight: 600; line-height: 1.55; white-space: nowrap; }
+  .se-god span { font-size: 8.5px; color: var(--muted); font-weight: 700; margin-right: 2px; }
+  .se-age { font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+
   /* CTA */
   .cta-box {
     background: linear-gradient(155deg, rgba(232,198,128,0.16), rgba(13,19,33,0.75) 60%);
@@ -384,6 +417,8 @@
     <div class="sinsal-grid" id="sinsalGrid"></div>
 
     <div class="box" id="daeunBox" style="margin-top:12px"></div>
+
+    <div class="box" id="seunBox" style="margin-top:12px"></div>
 
     <div class="share-wrap" id="shareWrap">
       <div class="share-row">
@@ -1043,6 +1078,7 @@ function renderResult(res, opts){
 
   // 7) 대운
   renderDaeun(res);
+  renderSeun(res);
 
   // 8) CTA
   document.getElementById("ctaBox").innerHTML = buildCta(res);
@@ -1079,6 +1115,43 @@ function renderDaeun(res){
       '<div class="dn-gz">' + stemsH[u.s] + branchesH[u.b] + '</div>' +
       '<div class="dn-kr">' + stems[u.s] + branches[u.b] + " · " + u.stemGod + '</div>' +
       '<div class="dn-yr">' + u.y0 + "~" + u.y1 + '</div>' +
+      '</div>';
+  });
+  html += '</div>';
+  box.innerHTML = html;
+}
+
+/* ---------------- 세운(연운) ---------------- */
+function getSeunList(res, n){
+  const list = [];
+  for (let i = 0; i < (n || 5); i++){
+    const y = res.curY + i;
+    const s = mod(y - 4, 10), b = mod(y - 4, 12);
+    list.push({
+      y: y, s: s, b: b,
+      stemGod: getTenGod(res.dStem, s),
+      branchGod: getTenGod(res.dStem, jijanggan[b][2]),
+      age: y - res.sol.y,
+      cur: y === res.curY
+    });
+  }
+  return list;
+}
+function renderSeun(res){
+  const box = document.getElementById("seunBox");
+  const list = getSeunList(res, 5);
+  let html = '<div class="daeun-head"><h3>세운 (연운) <span>歲運</span></h3></div>' +
+    '<div class="daeun-sub">' + list[0].y + '~' + list[list.length - 1].y + '년 · 천간·지지 십성(지지 정기 기준) · 만 나이</div>' +
+    '<div class="seun-grid">';
+  list.forEach(u => {
+    html += '<div class="se-card' + (u.cur ? " cur" : "") + '">' +
+      (u.cur ? '<span class="dn-now">올해</span>' : "") +
+      '<div class="se-yr">' + u.y + '</div>' +
+      '<div class="se-hz"><span class="se-el' + getEl(u.s) + '">' + stemsH[u.s] + '</span><span class="se-el' + getBranchEl(u.b) + '">' + branchesH[u.b] + '</span></div>' +
+      '<div class="se-kr">' + stems[u.s] + branches[u.b] + '</div>' +
+      '<div class="se-god"><span>천간</span>' + u.stemGod + '</div>' +
+      '<div class="se-god"><span>지지</span>' + u.branchGod + '</div>' +
+      '<div class="se-age">' + u.age + '세</div>' +
       '</div>';
   });
   html += '</div>';
@@ -1461,6 +1534,7 @@ window.HANA = {
   lunarMonthDays: lunarMonthDays,
   lunarYearInfo: lunarYearInfo,
   getTenGod: getTenGod,
+  getSeunList: getSeunList,
   getBranchRel: getBranchRel,
   jdFromYMDH: jdFromYMDH,
   jdnFromYMD: jdnFromYMD,
