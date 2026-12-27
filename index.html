@@ -1347,12 +1347,12 @@ function buildShareCanvas(res, opts){
 
   // 생년월일 줄
   let dateStr;
-  if (opts.cal === "lunar") dateStr = "음력 " + res.sol.y + "." + pad2(res.sol.m) + "." + pad2(res.sol.d) + " → 양력 " + res.sol.y + "." + pad2(res.sol.m) + "." + pad2(res.sol.d);
+  if (opts.cal === "lunar") dateStr = "음력 " + res.lunarInfo.y + "." + pad2(res.lunarInfo.m) + "." + pad2(res.lunarInfo.d) + (res.lunarInfo.leap ? " (윤달)" : "") + " → 양력 " + res.sol.y + "." + pad2(res.sol.m) + "." + pad2(res.sol.d);
   else dateStr = res.sol.y + "." + pad2(res.sol.m) + "." + pad2(res.sol.d);
   if (opts.mode === "unknown") dateStr += " · 시간 모름";
   else if (opts.mode === "branch") dateStr += " · " + branches[res.hourBranch] + "시";
   else dateStr += " · " + pad2(res.h) + ":" + pad2(res.mi);
-  dateStr += " · " + (opts.cal === "lunar" ? "음력" : "양력");
+  if (opts.cal !== "lunar") dateStr += " · 양력";
   c.font = "600 28px " + FONT_STACK; c.fillStyle = "#cbd5e1";
   c.fillText(dateStr, 84, 190);
 
