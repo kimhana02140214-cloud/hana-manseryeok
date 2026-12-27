@@ -217,6 +217,7 @@
     text-align: center; margin-bottom: 12px;
   }
   .sinsal-col { font-size: 10.5px; line-height: 1.55; color: #e2e8f0; word-break: keep-all; }
+  .sinsal-col .slbl { font-size: 9.5px; color: var(--gold); font-weight: 700; }
   .sinsal-col .gui { color: #7dd3fc; font-weight: 600; }
   .sinsal-col .sal { color: #fda4af; }
   .sinsal-col .gm { color: var(--gold); font-weight: 600; }
@@ -1194,8 +1195,10 @@ function renderResult(res, opts){
     ' · 천을귀인:' + res.ce + ' · 월령:' + res.wl + '</div>';
 
   // 6) 신살 그리드
-  document.getElementById("sinsalGrid").innerHTML = cols.map(c0 => {
-    if (c0.s < 0) return '<div class="sinsal-col">-</div>';
+  const sinsalLabels = ["시주", "일주", "월주", "년주"];
+  document.getElementById("sinsalGrid").innerHTML = cols.map((c0, ci) => {
+    const lbl = '<span class="slbl">' + sinsalLabels[ci] + '</span><br>';
+    if (c0.s < 0) return '<div class="sinsal-col">' + lbl + '-</div>';
     const lines = [];
     if (res.yGong.includes(c0.b)) lines.push('<span class="gm">[년]공망</span>');
     if (res.dGong.includes(c0.b)) lines.push('<span class="gm">[일]공망</span>');
@@ -1211,7 +1214,7 @@ function renderResult(res, opts){
     if ((c0.s === 0 && c0.b === 3) || (c0.s === 2 && c0.b === 6) || (c0.s === 4 && c0.b === 6) || (c0.s === 6 && c0.b === 9) || (c0.s === 8 && c0.b === 0)) lines.push('<span class="sal">양인살</span>');
     if ((c0.s === 0 && c0.b === 9) || (c0.s === 6 && c0.b === 10) || (c0.s === 4 && c0.b === 4) || (c0.s === 5 && c0.b === 4)) lines.push('<span class="sal">현침살</span>');
     if (c0.s === 0 && c0.b === 0) lines.push('<span class="sal">현침살</span>');
-    return '<div class="sinsal-col">' + lines.join("<br>") + '</div>';
+    return '<div class="sinsal-col">' + lbl + lines.join("<br>") + '</div>';
   }).join("");
 
   // 7) 대운
@@ -1537,11 +1540,10 @@ function buildShareCanvas(res, opts){
 
   // 오른쪽: 일주 이름 + 매력 한 줄
   c.font = "800 46px " + FONT_STACK; c.fillStyle = "#ffffff";
-  c.fillText(stems[res.dStem] + branches[res.dBranch] + "일주", 384, 306);
-  c.font = "600 26px " + FONT_STACK; c.fillStyle = "#cbd5e1";
-  const traitEnd = drawWrapped(c, ILJU_TRAIT[res.dayIdx60], 384, 352, 612, 27, "600", "#cbd5e1", 38, "left", 2);
+  c.fillText(stems[res.dStem] + branches[res.dBranch] + "일주", 384, 304);
+  drawWrapped(c, ILJU_TRAIT[res.dayIdx60], 384, 346, 612, 26, "600", "#cbd5e1", 36, "left", 2);
   c.font = "500 24px " + FONT_STACK; c.fillStyle = "#9aa3b5";
-  c.fillText("일간 " + stemsH[res.dStem] + " " + stems[res.dStem] + " · 일지 " + branchesH[res.dBranch] + " " + branches[res.dBranch], 384, Math.max(traitEnd + 18, 412));
+  c.fillText("일간 " + stemsH[res.dStem] + " " + stems[res.dStem] + " · 일지 " + branchesH[res.dBranch] + " " + branches[res.dBranch], 84, 432);
 
   // 사주 팔자 4칸 (시 · 일 · 월 · 년)
   const cols = [
