@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>하나만세력 2.0 · @saju_is_hana</title>
-<meta name="description" content="양력·음력 생년월일과 태어난 시간을 넣으면 정밀 24절기로 사주 여덟 글자, 십성·지장간·12운성·형충회합·10년 대운과 2027 정미년 한 줄 운세까지 무료로 확인하는 하나만세력.">
+<meta name="description" content="양력·음력 생년월일과 태어난 시간을 넣으면 정밀 24절기로 사주 여덟 글자, 십성·지장간·12운성·형충회합·10년 대운과 오행 개수까지 무료로 확인하는 하나만세력.">
 <style>
   :root {
     --bg: #0f1626;
@@ -100,32 +100,6 @@
   .core-pill .lbl { font-size: 10.5px; color: var(--gold); font-weight: 700; margin-bottom: 3px; }
   .core-pill .val { font-size: 15px; font-weight: 800; color: var(--text); }
   .core-pill .sub { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
-
-  /* 맛보기 해석 카드 */
-  .taste-card {
-    background: linear-gradient(160deg, rgba(232,198,128,0.13), rgba(13,19,33,0.7) 55%);
-    border: 1px solid rgba(232,198,128,0.32);
-    border-radius: 14px; padding: 13px 13px 6px; margin-bottom: 12px;
-  }
-  .taste-head {
-    display: flex; justify-content: space-between; align-items: baseline;
-    font-size: 13.5px; font-weight: 800; color: var(--gold); margin-bottom: 8px;
-  }
-  .taste-head span { font-size: 10.5px; font-weight: 500; color: var(--muted); }
-  .taste-item { padding: 8px 0 9px; border-top: 1px dashed rgba(255,255,255,0.09); }
-  .taste-item:first-of-type { border-top: none; padding-top: 2px; }
-  .taste-lbl {
-    display: inline-block; font-size: 10.5px; font-weight: 800; color: #111827;
-    background: var(--gold); border-radius: 6px; padding: 2px 7px; margin-bottom: 5px;
-    letter-spacing: -0.2px;
-  }
-  .taste-item p { font-size: 13.5px; line-height: 1.55; color: #f1ede4; word-break: keep-all; }
-  .taste-item.future {
-    background: rgba(232,198,128,0.10); border: 1px solid rgba(232,198,128,0.34);
-    border-radius: 10px; padding: 10px; margin-top: 8px; border-top: 1px solid rgba(232,198,128,0.34);
-  }
-  .taste-item.future .taste-lbl { background: linear-gradient(135deg, #f3b791, #e8c680); }
-  .taste-item.future p { color: #fbf3e2; }
 
   /* 만세력 표 */
   .sec-title {
@@ -329,7 +303,7 @@
   </div>
 
   <h1>내 사주 여덟 글자<br><em>절입 시각까지 정밀하게</em></h1>
-  <p class="lead">양력·음력 생년월일과 태어난 시간을 넣으면 24절기 절입 시각으로 년·월주를 정확히 계산해 십성·지장간·12운성·형충회합·10년 대운과 2027 정미년 운세까지 한눈에 보여드려요.</p>
+  <p class="lead">양력·음력 생년월일과 태어난 시간을 넣으면 24절기 절입 시각으로 년·월주를 정확히 계산해 십성·지장간·12운성·형충회합·10년 대운과 오행 개수까지 한눈에 보여드려요.</p>
 
   <div class="box">
     <label class="fld">달력 구분</label>
@@ -395,8 +369,6 @@
 
     <div class="core-strip" id="coreStrip"></div>
 
-    <div class="taste-card" id="tasteCard"></div>
-
     <div class="sec-title">만세력 원국 표 <span>시주 · 일주 · 월주 · 년주</span></div>
     <table class="ms-table" id="msTable"></table>
 
@@ -448,7 +420,7 @@
    - 정밀 24절기(태양 황경 VSOP87 절입 시각, 1940~2030 KST)
    - 양력/음력(평달·윤달) — 한국천문연구원 역 기반 내장 데이터
    - 시·분 / 12지지 / 시간 모름, 성별 + 10년 대운
-   - 맛보기 해석(일간·60일주·오행)·2027 정미년 한 줄 운세·크몽 CTA
+   - 만세력 원국·십성·신살·대운·크몽 CTA
    - 결과 링크 복사, Canvas 결과 카드 PNG 저장
    ============================================================ */
 
@@ -523,7 +495,6 @@ const TERM_GUESS = [[2,4],[3,6],[4,5],[5,6],[6,6],[7,7],[8,8],[9,8],[10,8],[11,7
 // 12절 -> 월지(인월=2부터 순행) ; k=0 입춘=인월 ... k=11 소한=축월
 const EL_COLOR = ["#4ade80","#f87171","#fbbf24","#e2e8f0","#60a5fa"];
 const EL_NAME = ["목(木)","화(火)","토(土)","금(金)","수(水)"];
-const EL_TIP = ["성장·시작","표현·열정","중심·안정","결단·수확","지혜·유연"];
 
 function mod(n, m){ return ((n % m) + m) % m; }
 function getEl(s){ return Math.floor(s / 2); }
@@ -786,98 +757,6 @@ const mungokMap = { 0:11, 1:0, 2:2, 3:3, 4:2, 5:3, 6:5, 7:6, 8:8, 9:9 };
 const woldeokMap = { 2:2, 6:2, 10:2, 8:8, 0:8, 4:8, 11:0, 3:0, 7:0, 5:6, 9:6, 1:6 };
 const cheoneulMap = { 0:[1,7], 4:[1,7], 6:[1,7], 1:[0,8], 5:[0,8], 2:[11,9], 3:[11,9], 7:[2,6], 8:[5,3], 9:[5,3] };
 
-/* ---------------- 맛보기 해석 데이터 ---------------- */
-const STEM_PERSONALITY = [
-  "곧게 뻗는 큰 나무 — 앞장서고 밀고 나가는 리더형. 원칙과 추진력이 매력이에요.",
-  "바람에 유연하게 감기는 덩굴 — 섬세하고 눈치 빠르며 어떤 환경에도 스며드는 적응력의 소유자.",
-  "세상 가운데 떠오른 태양 — 밝고 솔직하며 존재 자체로 분위기를 데우는 열정형.",
-  "어둠을 비추는 촛불 — 따뜻하고 섬세하며 한 사람에게 깊이 집중하는 통찰형.",
-  "우뚝 솟은 큰 산 — 묵묵히 자리를 지키는 신뢰와 포용의 중심형.",
-  "삼고 매만지는 논밭의 흙 — 현실적이고 알뜰하며 주변을 살뜰히 챙기는 실속형.",
-  "불로 벼려낸 강철 — 결단이 빠르고 의리와 승부욕이 강한 추진형.",
-  "정교하게 세공된 보석 — 감각이 예민하고 완벽을 추구하는 세련된 자존심.",
-  "대륙을 가로지르는 큰 강 — 스케일이 크고 유연하며 생각이 넓은 지략형.",
-  "이슬과 봄비처럼 스며드는 물 — 감수성이 풍부하고 상상력·직관이 뛰어난 감성형."
-];
-
-// 60갑자 일주별 고유 특징/매력 (index = 60갑자 순번: 0 갑자 ~ 59 계해)
-const ILJU_TRAIT = [
-  "물을 품은 큰 나무 — 생각이 깊고 공부·연구에 강하며 주변을 넓게 챙기는 인재형",       // 0 갑자
-  "겨울 흙에 뿌리내린 덩굴 — 현실 감각과 끈기로 조용히 재물을 모으는 알뜰형",           // 1 을축
-  "숲 위로 솟는 태양 — 기획력과 추진력을 겸비한 열정 리더형",                          // 2 병인
-  "꽃밭의 촛불 — 섬세한 감각과 미적 재능으로 조용히 빛나는 예술형",                     // 3 정묘
-  "대지 위의 대지 — 든든한 자아와 책임감으로 조직의 기둥이 되는 신뢰형",               // 4 무진
-  "햇볕 받은 밭 — 배움을 실속으로 바꾸고 사람을 따뜻하게 챙기는 지혜형",               // 5 기사
-  "불에 벼려진 강철 — 규율과 명예를 중시하는 카리스마 승부사형",                        // 6 경오
-  "흙 속에 빛나는 보석 — 섬세한 안목과 예술적 감각을 지닌 완벽주의형",                 // 7 신미
-  "원천에서 솟는 큰 물 — 두뇌가 명석하고 아이디어가 샘솟는 전략가형",                   // 8 임신
-  "달빛 비친 이슬 — 직관과 감수성이 예민한 분위기 메이커",                              // 9 계유
-  "가을 들판의 큰 나무 — 통이 크고 베풀 줄 알며 큰돈을 굴리는 사업가 기질",             // 10 갑술
-  "물을 머금은 버드나무 — 온화한 포용력으로 사람을 편하게 하는 인기형",                 // 11 을해
-  "물 위에 비친 태양 — 겉은 밝고 속은 치밀한 반전 매력의 지략형",                       // 12 병자
-  "곳간의 촛불 — 손재주와 재테크 감각으로 조용히 자산을 쌓는 성실형",                   // 13 정축
-  "산을 감싼 숲 — 책임감과 카리스마로 큰일을 도맡는 리더형",                            // 14 무인
-  "논밭의 새싹 — 부드러운 언변과 빠른 상황 판단을 지닌 현실 전략가",                    // 15 기묘
-  "광맥이 깃든 바위 — 독창적 사고와 꼼꼼한 전문성, 뚝심 있는 장인형",                   // 16 경진
-  "정제된 보석 — 품격과 자존심이 높고 매사에 격조를 지키는 세련형",                     // 17 신사
-  "노을 진 큰 강 — 현실 감각과 스케일을 겸비한 재물·사업 감각형",                       // 18 임오
-  "비 내린 논밭 — 내성적이지만 끈기 있게 자기 길을 일구는 성실형",                      // 19 계미
-  "바위를 뚫고 선 소나무 — 승부욕과 실행력이 강한 개척자형",                            // 20 갑신
-  "서리 맞은 가을 화초 — 예민한 미적 감각과 단단한 자존심의 소유자",                    // 21 을유
-  "노을빛 태양 — 표현력과 활동력이 넘치는 분위기 메이커",                               // 22 병술
-  "달빛 아래 등불 — 상상력이 풍부하고 사람을 끄는 신비로운 매력",                       // 23 정해
-  "물을 품은 산 — 현실적이고 알뜰하며 중심이 잡힌 재물 관리형",                         // 24 무자
-  "단단한 흙 — 묵묵하고 우직하게 자기 페이스를 지키는 대기만성형",                      // 25 기축
-  "숲을 베어내는 도끼 — 추진력과 재물 감각이 강한 행동파",                              // 26 경인
-  "이슬 맺힌 꽃잎 — 감각과 재치가 빠르고 트렌드에 민감한 세련형",                       // 27 신묘
-  "저수지 같은 큰 물 — 생각이 깊고 조직을 쥐락펴락하는 관리자형",                       // 28 임진
-  "온천의 물 — 지혜롭고 실속 있으며 사람을 융화시키는 조율형",                          // 29 계사
-  "불꽃처럼 뻗는 나무 — 재능과 표현력이 폭발적이어서 가는 곳마다 주인공",               // 30 갑오
-  "가을 들풀 — 사람 좋고 알뜰하며 현실적으로 결실을 챙기는 감각형",                     // 31 을미
-  "저녁노을 — 활달한 언변과 흥이 넘치며 돈을 굴리는 재주가 있는 인싸형",               // 32 병신
-  "보석 케이스 속 촛불 — 감성 풍부하고 맛과 멋을 아는 라이프스타일형",                  // 33 정유
-  "큰 산 — 의리와 뚝심이 강하고 뒤에서 묵묵히 받쳐주는 대장형",                         // 34 무술
-  "바다를 마주한 논밭 — 넓은 포용력과 현실 감각을 함께 갖춘 균형형",                    // 35 기해
-  "강철 위의 달빛 — 두뇌 회전이 빠르고 말솜씨 좋은 전략형",                             // 36 경자
-  "겨울 진흙 속 보석 — 깊게 생각하고 끈기로 빛을 내는 대기형",                          // 37 신축
-  "숲을 키우는 강물 — 생각을 행동으로 옮기는 자유로운 활동가형",                        // 38 임인
-  "이슬 머금은 봄풀 — 섬세한 감성과 창의력이 살아 있는 예술형",                         // 39 계묘
-  "대지에 뿌리박은 큰 나무 — 스케일이 크고 주변을 챙기는 엄마 나무형",                 // 40 갑진
-  "꽃과 햇살 — 애교와 재능, 좋은 말발로 무대에서 빛나는 스타형",                        // 41 을사
-  "한낮의 태양 — 에너지가 최강이고 감정 표현도 큰 주인공형",                            // 42 병오
-  "초원의 노을 — 감성적이고 섬세하며 사람을 편안하게 하는 무드메이커",                  // 43 정미
-  "바위산 — 의지가 굳고 한번 정하면 밀고 가는 대장부형",                                // 44 무신
-  "벼가 익은 들판 — 실속 있고 현실적이며 재물을 차곡차곡 모으는 살림형",                // 45 기유
-  "날카로운 강철 — 결단력과 의리, 원칙을 지키는 강직형",                                // 46 경술
-  "물빛이 감도는 보석 — 머리 좋고 입담 좋은 크리에이터·기획형",                         // 47 신해
-  "큰 바다 — 도량이 넓고 스케일이 큰 호탕한 지도자형",                                  // 48 임자
-  "꽁꽁 언 샘물 — 조용하고 알뜰하며 안으로 단단한 의지를 품은 형",                      // 49 계축
-  "숲의 대장 나무 — 자존심과 리더십이 강한 당당한 큰 나무형",                           // 50 갑인
-  "봄꽃과 풀 — 섬세함과 끈기를 겸비해 사랑받는 인기형",                                 // 51 을묘
-  "봄 햇살 — 밝고 활발하며 아이디어가 많은 분위기 메이커",                              // 52 병진
-  "불꽃 — 열정적이고 언변이 좋으며 행동으로 보여주는 추진형",                           // 53 정사
-  "햇살 받은 산 — 학구적이고 포용력이 넓으며 문서·학문에 강한 형",                      // 54 무오
-  "너른 들판 — 현실적이고 사람 좋으며 제 몫을 묵묵히 해내는 실속형",                    // 55 기미
-  "쌍검 같은 강철 — 승부욕과 추진력이 최강인 개성 넘치는 행동파",                       // 56 경신
-  "빛나는 보석 — 미적 감각과 자존심이 강한 완벽주의자",                                 // 57 신유
-  "늦가을의 큰 물 — 의리와 결단력, 사람을 끌어당기는 카리스마",                         // 58 임술
-  "밤바다 — 상상력과 감성이 깊고 자유분방한 예술가 기질"                                // 59 계해
-];
-
-const TG_KEY = { 비견:"동료·경쟁", 겁재:"변동·지출", 식신:"표현·건강", 상관:"발언·이동", 편재:"재물·사업", 정재:"급여·살림", 편관:"압박·시험", 정관:"직장·책임", 편인:"공부·자격", 정인:"문서·귀인" };
-const TG_ADV = {
-  편인:"새로운 배움·자격증·이직 준비에 물꼬가 트이는 해",
-  정인:"문서·계약·귀인의 도움으로 안정을 찾는 해",
-  비견:"동료와 힘을 합치거나 독립을 준비하는 해",
-  겁재:"지출·경쟁이 늘어 감정 조절과 재정 관리가 필요한 해",
-  식신:"재능을 펼치고 건강·활동에 좋은 기운이 트이는 해",
-  상관:"아이디어와 말이 먹히는 대신 구설도 조심할 해",
-  편재:"재물·사업 기회가 열리되 변동도 큰 해",
-  정재:"실속 있게 수입을 챙기고 살림을 다지는 해",
-  편관:"시험·승진 등 압박이 크지만 성과로 바뀌는 해",
-  정관:"직장·계약·책임이 자리 잡고 안정되는 해"
-};
-
 /* ---------------- 사주 계산 ---------------- */
 function computeSaju(o){
   // o: {y,m,d,cal:'solar'|'lunar',leap:bool,mode:'hm'|'branch'|'unknown',h,mi,hb,g:'m'|'f'|null}
@@ -1025,61 +904,13 @@ function computeSaju(o){
   };
 }
 
-/* ---------------- 해석 문구 생성 ---------------- */
-function buildElementSummary(res){
-  const c = res.elCnt;
-  const counts = EL_NAME.map((n, i) => n + " " + c[i]).join(" · ");
-  const max = Math.max.apply(null, c), min = Math.min.apply(null, c);
-  const missing = [], strong = [];
-  for (let i = 0; i < 5; i++){ if (c[i] === 0) missing.push(i); if (c[i] === max) strong.push(i); }
-  let s = counts + " — ";
-  if (missing.length === 0){
-    if (max === min) s += "오행이 고르게 흐르는 균형 사주예요.";
-    else s += EL_NAME[strong[0]] + " 기운이 " + max + "개로 가장 강하지만 다섯 오행이 모두 있어 크게 기울지 않는 사주예요.";
-  } else {
-    const missTxt = missing.map(i => EL_NAME[i] + "(" + EL_TIP[i] + ")").join(", ");
-    s += missTxt + " 기운이 비어 있고 ";
-    if (max === min) s += "나머지 오행은 고르게 있어요. ";
-    else s += EL_NAME[strong[0]] + "이(가) " + max + "개로 가장 강해요. ";
-    s += "부족한 " + EL_NAME[missing[0]] + "을(를) 채우는 것이 운을 여는 열쇠예요.";
-  }
-  if (res.totalChars < 8) s += " (시간 모름 · 6글자 기준)";
-  return s;
-}
-
-function build2027(res){
-  const stemGod = getTenGod(res.dStem, 3);              // 정(丁)
-  const branchGod = getTenGod(res.dStem, jijanggan[7][2]); // 미(未) 정기 기(己)
-  const present = new Set([res.sBranch, res.dBranch, res.mBranch, res.yBranch].filter(b => b >= 0));
-  const rels = [];
-  if (present.has(6)) rels.push("오(午)와 육합 — 인연·계약운이 열림");
-  if (present.has(1)) rels.push("축(丑)과 충·형 — 이동·변동이 크니 건강·관계 관리");
-  if (present.has(10)) rels.push("술(戌)과 형·파 — 일정·계약의 틀어짐 주의");
-  if (present.has(3) || present.has(11)) rels.push((present.has(3) && present.has(11)) ? "해·묘와 삼합 완성 — 협업·큰 흐름" : "해묘미 삼합의 반합 — 인연·협력운");
-  if (present.has(0)) rels.push("자(子)와 해(子未) — 구설·소소한 마찰 주의");
-  let s = "2027 정미년, 정(丁)은 " + stemGod + "(" + TG_KEY[stemGod] + ")·미(未)는 " + branchGod + "(" + TG_KEY[branchGod] + ") — " + TG_ADV[stemGod] + ". ";
-  s += rels.length ? "원국 지지와는 " + rels.join(", ") + "." : "원국 지지와는 특별한 충·합이 없어 잔잔하게 흐르는 해예요.";
-  return s;
-}
-
+/* ---------------- CTA 문구 생성 ---------------- */
 function buildCta(res){
-  const elCnt = res.elCnt;
-  const max = Math.max.apply(null, elCnt), min = Math.min.apply(null, elCnt);
-  const missing = [], strong = [];
-  for (let i = 0; i < 5; i++){ if (elCnt[i] === 0) missing.push(i); if (elCnt[i] === max) strong.push(i); }
   const iljuKr = stems[res.dStem] + branches[res.dBranch];
   const iljuH = stemsH[res.dStem] + branchesH[res.dBranch];
-  let hook;
-  if (missing.length){
-    hook = "<b>" + iljuH + " " + iljuKr + "일주</b>의 매력은 알겠는데, <b>" + EL_NAME[missing[0]] + " 기운이 비어 있다</b>는 말은 무슨 뜻일까요?";
-  } else if (max !== min){
-    hook = "<b>" + iljuH + " " + iljuKr + "일주</b>의 강한 <b>" + EL_NAME[strong[0]] + "</b> 기운을 어떻게 써야 할까요?";
-  } else {
-    hook = "<b>" + iljuH + " " + iljuKr + "일주</b>, 팔자가 고르게 흐르는 이유가 궁금하다면?";
-  }
   return '' +
     '<div class="cta-kicker">내 사주를 끝까지 읽고 싶다면</div>' +
-    '<div class="cta-head">' + hook + '</div>' +
+    '<div class="cta-head"><b>' + iljuH + ' ' + iljuKr + '일주</b> — 내 사주 여덟 글자와 십성·신살의 의미, 115쪽 독학서로 직접 풀어보세요</div>' +
     '<div class="cta-book">『사주, 여덟 글자를 읽다』</div>' +
     '<div class="cta-meta">115쪽 · 정리표 47개 · 15,000원 · PDF 전자책</div>' +
     '<ul class="cta-points">' +
@@ -1124,16 +955,6 @@ function renderResult(res, opts){
     '<div class="core-pill"><div class="lbl">일간 (나)</div><div class="val">' + stemsH[res.dStem] + " " + stems[res.dStem] + '</div><div class="sub">' + stemInfo[res.dStem] + '</div></div>' +
     '<div class="core-pill"><div class="lbl">일지 (배우자궁)</div><div class="val">' + branchesH[res.dBranch] + " " + branches[res.dBranch] + '</div><div class="sub">' + branchInfo[res.dBranch] + '</div></div>' +
     '<div class="core-pill"><div class="lbl">내 일주</div><div class="val">' + stemsH[res.dStem] + branchesH[res.dBranch] + '</div><div class="sub">' + stems[res.dStem] + branches[res.dBranch] + '일주</div></div>';
-
-  // 3) 맛보기 해석 카드
-  const trait = ILJU_TRAIT[res.dayIdx60];
-  const tasteHtml =
-    '<div class="taste-head">맛보기 해석 <span>내 사주 한 줄 읽기</span></div>' +
-    '<div class="taste-item"><span class="taste-lbl">일간 성격 · ' + stemsH[res.dStem] + " " + stems[res.dStem] + '</span><p>' + STEM_PERSONALITY[res.dStem] + '</p></div>' +
-    '<div class="taste-item"><span class="taste-lbl">일주 매력 · ' + stems[res.dStem] + branches[res.dBranch] + '일주</span><p>' + trait + '</p></div>' +
-    '<div class="taste-item"><span class="taste-lbl">오행 밸런스</span><p>' + buildElementSummary(res) + '</p></div>' +
-    '<div class="taste-item future"><span class="taste-lbl">2027 정미년 丁未年 한 줄 운세</span><p>' + build2027(res) + '</p></div>';
-  document.getElementById("tasteCard").innerHTML = tasteHtml;
 
   // 4) 만세력 표 (왼쪽 라벨 열 포함)
   const cols = [
@@ -1499,7 +1320,7 @@ function drawWrapped(c, text, x, y, maxW, size, weight, color, lineHeight, align
 const FONT_STACK = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', sans-serif";
 
 function buildShareCanvas(res, opts){
-  const W = 1080, H = 1350;
+  const W = 1080, H = 1080;
   const cv = document.createElement("canvas");
   cv.width = W; cv.height = H;
   const c = cv.getContext("2d");
@@ -1517,12 +1338,12 @@ function buildShareCanvas(res, opts){
   // 헤더 로고
   c.textBaseline = "alphabetic"; c.textAlign = "left";
   c.font = "800 46px " + FONT_STACK; c.fillStyle = "#e8c680";
-  c.fillText("하나만세력", 84, 120);
+  c.fillText("하나만세력", 84, 114);
   c.font = "700 30px " + FONT_STACK; c.fillStyle = "#9aa3b5"; c.textAlign = "right";
-  c.fillText("@saju_is_hana", W - 84, 118);
+  c.fillText("@saju_is_hana", W - 84, 112);
   c.textAlign = "left";
   c.strokeStyle = "rgba(232,198,128,0.26)"; c.lineWidth = 2;
-  c.beginPath(); c.moveTo(84, 148); c.lineTo(W - 84, 148); c.stroke();
+  c.beginPath(); c.moveTo(84, 142); c.lineTo(W - 84, 142); c.stroke();
 
   // 생년월일 줄
   let dateStr;
@@ -1533,20 +1354,19 @@ function buildShareCanvas(res, opts){
   else dateStr += " · " + pad2(res.h) + ":" + pad2(res.mi);
   dateStr += " · " + (opts.cal === "lunar" ? "음력" : "양력");
   c.font = "600 28px " + FONT_STACK; c.fillStyle = "#cbd5e1";
-  c.fillText(dateStr, 84, 200);
+  c.fillText(dateStr, 84, 190);
 
   // 내 일주 블록
   c.font = "700 24px " + FONT_STACK; c.fillStyle = "#9aa3b5";
-  c.fillText("내 일주", 84, 262);
+  c.fillText("내 일주", 84, 250);
   c.font = "800 116px " + FONT_STACK; c.fillStyle = "#e8c680";
-  c.fillText(stemsH[res.dStem] + branchesH[res.dBranch], 80, 380);
+  c.fillText(stemsH[res.dStem] + branchesH[res.dBranch], 80, 360);
 
-  // 오른쪽: 일주 이름 + 매력 한 줄
+  // 오른쪽: 일주 이름 + 일간·일지
   c.font = "800 46px " + FONT_STACK; c.fillStyle = "#ffffff";
   c.fillText(stems[res.dStem] + branches[res.dBranch] + "일주", 384, 304);
-  drawWrapped(c, ILJU_TRAIT[res.dayIdx60], 384, 346, 612, 26, "600", "#cbd5e1", 36, "left", 2);
-  c.font = "500 24px " + FONT_STACK; c.fillStyle = "#9aa3b5";
-  c.fillText("일간 " + stemsH[res.dStem] + " " + stems[res.dStem] + " · 일지 " + branchesH[res.dBranch] + " " + branches[res.dBranch], 84, 432);
+  c.font = "500 26px " + FONT_STACK; c.fillStyle = "#9aa3b5";
+  c.fillText("일간 " + stemsH[res.dStem] + " " + stems[res.dStem] + " · 일지 " + branchesH[res.dBranch] + " " + branches[res.dBranch], 384, 360);
 
   // 사주 팔자 4칸 (시 · 일 · 월 · 년)
   const cols = [
@@ -1555,7 +1375,7 @@ function buildShareCanvas(res, opts){
     { label: "월주", s: res.mStem, b: res.mBranch, isMe: false },
     { label: "년주", s: res.yStem, b: res.yBranch, isMe: false }
   ];
-  const boxTop = 448, boxH = 300, boxW = 210, gap = 24, x0 = 84;
+  const boxTop = 404, boxH = 300, boxW = 210, gap = 24, x0 = 84;
   cols.forEach((col, i) => {
     const bx = x0 + i * (boxW + gap), cx = bx + boxW / 2;
     c.fillStyle = col.isMe ? "rgba(232,198,128,0.16)" : "rgba(255,255,255,0.045)";
@@ -1580,7 +1400,7 @@ function buildShareCanvas(res, opts){
   });
 
   // 오행 밸런스
-  const oy = 800;
+  const oy = 760;
   c.font = "800 26px " + FONT_STACK; c.fillStyle = "#e8c680";
   c.fillText("오행 밸런스", 84, oy);
   c.font = "500 24px " + FONT_STACK; c.fillStyle = "#9aa3b5"; c.textAlign = "right";
@@ -1596,25 +1416,15 @@ function buildShareCanvas(res, opts){
     }
   }
 
-  // 2027 정미년 한 줄 운세 박스
-  const fy = 930, fh = 206;
-  c.fillStyle = "rgba(232,198,128,0.11)";
-  roundRect(c, 84, fy, W - 168, fh, 22); c.fill();
-  c.strokeStyle = "rgba(232,198,128,0.5)"; c.lineWidth = 2;
-  roundRect(c, 84, fy, W - 168, fh, 22); c.stroke();
-  c.font = "800 28px " + FONT_STACK; c.fillStyle = "#e8c680";
-  c.fillText("2027 정미년 丁未年 한 줄 운세", 112, fy + 46);
-  drawWrapped(c, build2027(res), 112, fy + 92, W - 224, 27, "600", "#f6efe0", 36, "left", 3);
-
   // 푸터
   c.strokeStyle = "rgba(232,198,128,0.26)"; c.lineWidth = 2;
-  c.beginPath(); c.moveTo(84, 1168); c.lineTo(W - 84, 1168); c.stroke();
+  c.beginPath(); c.moveTo(84, 890); c.lineTo(W - 84, 890); c.stroke();
   c.font = "800 31px " + FONT_STACK; c.fillStyle = "#e8c680"; c.textAlign = "center";
-  c.fillText("『사주, 여덟 글자를 읽다』 · 115쪽 · 정리표 47개 · 15,000원", W / 2, 1215);
+  c.fillText("『사주, 여덟 글자를 읽다』 · 115쪽 · 정리표 47개 · 15,000원", W / 2, 938);
   c.font = "600 27px " + FONT_STACK; c.fillStyle = "#cbd5e1";
-  c.fillText("kmong.com/gig/897490 · @saju_is_hana", W / 2, 1260);
+  c.fillText("kmong.com/gig/897490 · @saju_is_hana", W / 2, 984);
   c.font = "500 21px " + FONT_STACK; c.fillStyle = "#7c8599";
-  c.fillText("하나만세력 2.0 — 정밀 24절기 · 재미로 보는 참고용", W / 2, 1302);
+  c.fillText("하나만세력 2.0 — 정밀 24절기 · 재미로 보는 참고용", W / 2, 1026);
   c.textAlign = "left";
   return cv;
 }
@@ -1654,10 +1464,6 @@ window.HANA = {
   getBranchRel: getBranchRel,
   jdFromYMDH: jdFromYMDH,
   jdnFromYMD: jdnFromYMD,
-  build2027: build2027,
-  buildElementSummary: buildElementSummary,
-  ILJU_TRAIT: ILJU_TRAIT,
-  STEM_PERSONALITY: STEM_PERSONALITY,
   getLast: () => LAST
 };
 
