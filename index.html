@@ -791,6 +791,13 @@ const hakdangMap = { 0:11, 1:6, 2:2, 3:9, 4:2, 5:9, 6:5, 7:0, 8:8, 9:3 };
 const mungokMap = { 0:11, 1:0, 2:2, 3:3, 4:2, 5:3, 6:5, 7:6, 8:8, 9:9 };
 const woldeokMap = { 2:2, 6:2, 10:2, 8:8, 0:8, 4:8, 11:0, 3:0, 7:0, 5:6, 9:6, 1:6 };
 const cheoneulMap = { 0:[1,7], 4:[1,7], 6:[1,7], 1:[0,8], 5:[0,8], 2:[11,9], 3:[11,9], 7:[2,6], 8:[5,3], 9:[5,3] };
+const hongyeomMap = { 0:6, 1:6, 2:2, 3:7, 4:4, 5:4, 6:10, 7:9, 8:0, 9:8 }; // 홍염살: 일간 → 지지
+const wonjinPairs = [[0,7],[1,6],[2,9],[3,8],[4,11],[5,10]]; // 원진살 지지 쌍: 자-미, 축-오, 인-유, 묘-신, 진-해, 사-술
+const gwimoonPairs = [[0,9],[1,6],[2,7],[3,8],[4,11],[5,10]]; // 귀문관살 지지 쌍: 자-유, 축-오, 인-미, 묘-신, 진-해, 사-술
+function hasBranchPair(b, others, pairs){
+  for (const p of pairs) if ((p[0] === b && others.includes(p[1])) || (p[1] === b && others.includes(p[0]))) return true;
+  return false;
+}
 
 /* ---------------- 사주 계산 ---------------- */
 function computeSaju(o){
@@ -1068,8 +1075,12 @@ function renderResult(res, opts){
     if (mungokMap[dStem] === c0.b) lines.push('<span class="gui">문곡귀인</span>');
     if (cheoneulMap[dStem].includes(c0.b)) lines.push('<span class="gui">천을귀인</span>');
     if (woldeokMap[res.mBranch] === c0.s) lines.push('<span class="gui">월덕귀인</span>');
-    if (c0.isMe && ["0-4","1-7","2-10","3-1","4-4","8-10","9-1"].includes(c0.s + "-" + c0.b)) lines.push('<span class="sal">백호살</span>');
-    if (c0.isMe && ["6-4","6-10","8-4","8-10"].includes(c0.s + "-" + c0.b)) lines.push('<span class="sal">괴강살</span>');
+    if (["0-4","1-7","2-10","3-1","4-4","8-10","9-1"].includes(c0.s + "-" + c0.b)) lines.push('<span class="sal">백호살</span>');
+    if (["6-4","6-10","8-4","8-10"].includes(c0.s + "-" + c0.b)) lines.push('<span class="sal">괴강살</span>');
+    if (hongyeomMap[dStem] === c0.b) lines.push('<span class="sal">홍염살</span>');
+    const otherB = cols.filter((cc, i) => i !== ci && cc.s >= 0).map(cc => cc.b);
+    if (hasBranchPair(c0.b, otherB, wonjinPairs)) lines.push('<span class="sal">원진살</span>');
+    if (hasBranchPair(c0.b, otherB, gwimoonPairs)) lines.push('<span class="sal">귀문관살</span>');
     if ((c0.s === 0 && c0.b === 3) || (c0.s === 2 && c0.b === 6) || (c0.s === 4 && c0.b === 6) || (c0.s === 6 && c0.b === 9) || (c0.s === 8 && c0.b === 0)) lines.push('<span class="sal">양인살</span>');
     if ((c0.s === 0 && c0.b === 9) || (c0.s === 6 && c0.b === 10) || (c0.s === 4 && c0.b === 4) || (c0.s === 5 && c0.b === 4)) lines.push('<span class="sal">현침살</span>');
     if (c0.s === 0 && c0.b === 0) lines.push('<span class="sal">현침살</span>');
